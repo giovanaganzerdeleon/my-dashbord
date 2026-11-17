@@ -45,16 +45,19 @@ const games = [
   },
   { id: 'Sonic', title: 'Sonic Unleshead', conquistas: 45, isCompleted: true },
   { id: 'Lis', title: 'Life Is Strange', conquistas: 60, isCompleted: true },
-  { id: 'er', title: 'Elden Ring', conquistas: 62, isCompleted: true }
+  { id: 'er', title: 'Elden Ring', conquistas: 62, isCompleted: true },
 ];
 
 function App() {
+  const [search, setSearch] = useState('');
+  const searchTerm = search.trim().toLowerCase();
   const [statusFilter, setStatusFilter] = useState('all');
 
   const visibleGames = games.filter((game) => {
+    const matchesSearch = game.title.toLowerCase().includes(searchTerm);
     if (statusFilter === 'completed') return game.isCompleted;
     if (statusFilter === 'playing') return !game.isCompleted;
-    return true;
+    return matchesSearch;
   });
 
   return (
@@ -104,6 +107,18 @@ function App() {
         </Panel>
 
         <Panel id="list" title="Meus jogos" className="xl:min-h-80">
+          <label htmlFor="game-search" className="text-sm text-muted">
+            Buscar pelo nome
+          </label>
+          <input
+            id="game-search"
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Ex.: hades"
+            className="mt-1 mb-3 w-full rounded-lg border border-border bg-background
+    px-3 py-2 focus:border-primary focus:outline-none"
+          />
           <div className="mb-4 flex flex-wrap gap-2">
             {filterOptions.map((option) => (
               <button
