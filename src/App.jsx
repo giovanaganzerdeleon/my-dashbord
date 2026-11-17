@@ -7,6 +7,13 @@ import InfoRow from './components/InfoRow.jsx';
 import StatusBadge from './components/StatusBadge.jsx';
 import DetailsToggle from './components/DetailsToggle.jsx';
 import ListItem from './components/ListItem.jsx';
+import { useState } from 'react';
+
+const filterOptions = [
+  { id: 'all', label: 'Todos' },
+  { id: 'playing', label: 'Jogando' },
+  { id: 'completed', label: 'Zerados' },
+];
 
 const summaryCards = [
   { id: 'games', title: 'Jogos', value: 42, icon: '🎮' },
@@ -30,12 +37,26 @@ const games = [
     isCompleted: false,
   },
   { id: 'Lop', title: 'Lies Of P', conquistas: 54, isCompleted: true },
-  { id: 'BioShock', title: 'BioShock Infinite', conquistas: 23, isCompleted: false },
+  {
+    id: 'BioShock',
+    title: 'BioShock Infinite',
+    conquistas: 23,
+    isCompleted: false,
+  },
   { id: 'Sonic', title: 'Sonic Unleshead', conquistas: 45, isCompleted: true },
   { id: 'Lis', title: 'Life Is Strange', conquistas: 60, isCompleted: true },
+  { id: 'er', title: 'Elden Ring', conquistas: 62, isCompleted: true }
 ];
 
 function App() {
+  const [statusFilter, setStatusFilter] = useState('all');
+
+  const visibleGames = games.filter((game) => {
+    if (statusFilter === 'completed') return game.isCompleted;
+    if (statusFilter === 'playing') return !game.isCompleted;
+    return true;
+  });
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
@@ -83,9 +104,31 @@ function App() {
         </Panel>
 
         <Panel id="list" title="Meus jogos" className="xl:min-h-80">
+          <div className="mb-4 flex flex-wrap gap-2">
+            {filterOptions.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setStatusFilter(option.id)}
+                aria-pressed={statusFilter === option.id}
+                className={
+                  statusFilter === option.id
+                    ? 'rounded-full border border-primary bg-primary px-3 py-1 text-sm font-bold text-background'
+                    : 'rounded-full border border-border px-3 py-1 text-sm font-bold text-muted hover:border-primary'
+                }
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
           <ul>
-            {games.map((game) => (
-              <ListItem key={game.id} title={game.title} conquistas={game.conquistas} />
+            {visibleGames.map((game) => (
+              <ListItem
+                key={game.id}
+                title={game.title}
+                conquistas={game.conquistas}
+                isCompleted={game.isCompleted}
+              />
             ))}
           </ul>
         </Panel>
