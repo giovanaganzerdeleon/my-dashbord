@@ -8,57 +8,35 @@ import StatusBadge from './components/StatusBadge.jsx';
 import DetailsToggle from './components/DetailsToggle.jsx';
 import ListItem from './components/ListItem.jsx';
 import { useState } from 'react';
+import { games } from './data/games.js';
 
 const filterOptions = [
   { id: 'all', label: 'Todos' },
-  { id: 'playing', label: 'Jogando' },
-  { id: 'completed', label: 'Zerados' },
+  { id: 'jogando', label: 'Jogando' },
+  { id: 'platinado', label: 'Completo' },
 ];
 
-const summaryCards = [
-  { id: 'games', title: 'Jogos', value: 42, icon: '🎮' },
-  { id: 'hours', title: 'Conquistas', value: 318, icon: '🏆' },
-  {
-    id: 'completed',
-    title: 'Completados',
-    value: 17,
-    icon: '☑️',
-    isHighlighted: true,
-  },
-  { id: 'rating', title: 'Nota média', value: '8,6' },
-];
-
-const games = [
-  { id: 'bg3', title: 'Baldurs Gate 3', conquistas: 120, isCompleted: false },
-  {
-    id: 'stardew-valley',
-    title: 'Stardew Valley',
-    conquistas: 100,
-    isCompleted: false,
-  },
-  { id: 'Lop', title: 'Lies Of P', conquistas: 54, isCompleted: true },
-  {
-    id: 'BioShock',
-    title: 'BioShock Infinite',
-    conquistas: 23,
-    isCompleted: false,
-  },
-  { id: 'Sonic', title: 'Sonic Unleshead', conquistas: 45, isCompleted: true },
-  { id: 'Lis', title: 'Life Is Strange', conquistas: 60, isCompleted: true },
-  { id: 'er', title: 'Elden Ring', conquistas: 62, isCompleted: true },
-];
 
 function App() {
+  const totalConquistas = games.reduce((total, game) => total + game.conquistas, 0);
+  const completedCount = games.filter((game) => game.isCompleted).length;
+  const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
   const searchTerm = search.trim().toLowerCase();
-  const [statusFilter, setStatusFilter] = useState('all');
 
   const visibleGames = games.filter((game) => {
     const matchesSearch = game.title.toLowerCase().includes(searchTerm);
-    if (statusFilter === 'completed') return game.isCompleted;
-    if (statusFilter === 'playing') return !game.isCompleted;
+    if (statusFilter === 'platinado') return game.isCompleted && matchesSearch;
+    if (statusFilter === 'jogando') return !game.isCompleted && matchesSearch;
     return matchesSearch;
   });
+
+  const summaryCards = [
+    { id: 'games', title: 'Jogos', value: games.length, icon: '🎮' },
+    { id: 'hours', title: 'Conquistas', value: totalConquistas, icon: '🏅' },
+    { id: 'completed', title: 'Platinados', value: completedCount, icon: '🏆', isHighlighted: true,},
+    { id: 'playing', title: 'Jogando', value: games.length - completedCount },
+  ];
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
