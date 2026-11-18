@@ -1,7 +1,5 @@
 import { useState } from 'react';
-
-const linkClass =
-  'block rounded-lg px-3 py-2 hover:bg-background hover:text-primary';
+import { NavLink } from 'react-router-dom';
 
 function Menu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,6 +10,11 @@ function Menu() {
 
   function closeMenu() {
     setIsOpen(false);
+  }
+  function linkClass({ isActive }) {
+    return isActive
+      ? 'block rounded-lg bg-primary px-3 py-2 font-bold text-background'
+      : 'block rounded-lg px-3 py-2 hover:bg-background hover:text-primary';
   }
 
   return (
@@ -37,24 +40,22 @@ function Menu() {
         id="menu-links"
         className={`mt-3 flex-col gap-1 xl:mt-0 xl:flex ${isOpen ? 'flex' : 'hidden'}`}
       >
+        <NavLink to="/" end onClick={closeMenu} className={linkClass}>
+          Painel
+        </NavLink>
         <li>
-          <a href="#summary" onClick={closeMenu} className={linkClass}>
-            Resumo
-          </a>
-        </li>
-        <li>
-          <a href="#list" onClick={closeMenu} className={linkClass}>
+          <NavLink to="/list" end onClick={closeMenu} className={linkClass}>
             Lista
-          </a>
+          </NavLink>
         </li>
         <li>
-          <a href="#chart" onClick={closeMenu} className={linkClass}>
+          <NavLink to="chart" end onClick={closeMenu} className={linkClass}>
             Gráfico
-          </a>
+          </NavLink>
         </li>
-        <a href="#highlight" onClick={closeMenu} className={linkClass}>
-         Mais Jogados
-        </a>
+        <NavLink to="highlight" end onClick={closeMenu} className={linkClass}>
+          Mais Jogado
+        </NavLink>
       </ul>
     </nav>
   );
