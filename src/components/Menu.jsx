@@ -44,7 +44,7 @@ function Menu() {
           Painel
         </NavLink>
         <li>
-          <NavLink to="/list" end onClick={closeMenu} className={linkClass}>
+          <NavLink to="/List" end onClick={closeMenu} className={linkClass}>
             Lista
           </NavLink>
         </li>

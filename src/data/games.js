@@ -1,4 +1,4 @@
-export const games = [
+export const initialGames = [
   { id: 'bg3', title: 'Baldurs Gate 3', conquistas: 120, isCompleted: false },
   {
     id: 'stardew-valley',

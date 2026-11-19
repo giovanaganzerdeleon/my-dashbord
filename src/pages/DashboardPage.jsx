@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { games } from '../data/games';
+
 import Painel from '../components/Painel';
 import DetailsToggle from '../components/DetailsToggle';
 import InfoRow from '../components/InfoRow';
@@ -7,7 +7,7 @@ import StatusBadge from '../components/StatusBadge';
 import SummaryCard from '../components/SummaryCard';
 import ListItem from '../components/ListItem';
 
-function DashboardPages() {
+function DashboardPages({games}) {
   //usado para calcular os cards
   const totalConquistas = games.reduce(
     (total, game) => total + game.conquistas,
@@ -78,7 +78,7 @@ function DashboardPages() {
           />
         ))}
         <Link
-          to="/lista"
+          to="/List"
           className="mt-4 inline-block font-bold text-primary hover:underline"
         >
           Ver todos os jogos {games.length} ... →

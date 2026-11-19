@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Panel from '../components/Painel.jsx';
 import ListItem from '../components/ListItem.jsx';
-import { games } from '../data/games.js';
+
 
 const filterOptions = [
   { id: 'all', label: 'Todos' },
@@ -9,7 +9,7 @@ const filterOptions = [
   { id: 'platinado', label: 'Completo' },
 ];
 
-function ListPage() {
+function ListPage({games}) {
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
   const searchTerm = search.trim().toLowerCase();
