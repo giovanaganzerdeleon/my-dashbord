@@ -56,6 +56,11 @@ function Menu() {
         <NavLink to="highlight" end onClick={closeMenu} className={linkClass}>
           Mais Jogado
         </NavLink>
+          <li>
+          <NavLink to="/novo" onClick={closeMenu} className={linkClass}>
+            Adicionar Novo Jogo
+          </NavLink>
+        </li>
       </ul>
     </nav>
   );

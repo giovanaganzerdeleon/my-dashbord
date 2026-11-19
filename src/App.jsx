@@ -5,11 +5,9 @@ import { Route, Routes } from 'react-router-dom';
 import ListPage from './pages/ListPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
-import { useState } from 'react';
-import { initialGames } from './data/games.js';
+import NewItemPage from './pages/NewItemPage.jsx';
 
 function App() {
- const [games] = useState(initialGames)
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
@@ -20,8 +18,9 @@ function App() {
       >
         <Menu />
         <Routes>
-          <Route path="/" element={<DashboardPage games={games}/>}/>
-          <Route path="/List" element={<ListPage games={games}/>}/>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/List" element={<ListPage />} />
+          <Route path="/novo" element={<NewItemPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
