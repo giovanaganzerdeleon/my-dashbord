@@ -1,25 +1,38 @@
 import { useState } from 'react';
 import Panel from '../components/Painel.jsx';
 import ListItem from '../components/ListItem.jsx';
-
+import { useGames } from '../context/GamesContext.js'
 
 const filterOptions = [
   { id: 'all', label: 'Todos' },
   { id: 'jogando', label: 'Jogando' },
-  { id: 'platinado', label: 'Completo' },
+  { id: 'concluido', label: 'concluido' },
+  { id: 'platinado', label: 'platinado' },
 ];
 
-function ListPage({games}) {
+function ListPage() {
+  const {games} = useGames();
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
   const searchTerm = search.trim().toLowerCase();
   const visibleGames = games.filter((game) => {
-    const matchesSearch = game.title.toLowerCase().includes(searchTerm);
-    if (statusFilter === 'platinado') return game.isCompleted && matchesSearch;
-    if (statusFilter === 'jogando') return !game.isCompleted && matchesSearch;
+    const matchesSearch = game.title
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+
+    if (statusFilter === 'jogando') {
+      return !game.isCompleted && !game.isPlatinado && matchesSearch;
+    }
+
+    if (statusFilter === 'concluido') {
+      return game.isCompleted && !game.isPlatinado && matchesSearch;
+    }
+     if (statusFilter === 'platinado') {
+      return game.isCompleted && game.isPlatinado && matchesSearch;
+    }
+
     return matchesSearch;
   });
-
   return (
     <Panel id="list" title="Meus jogos" className="xl:min-h-80">
       <label htmlFor="game-search" className="text-sm text-muted">
@@ -58,6 +71,7 @@ function ListPage({games}) {
             title={game.title}
             conquistas={game.conquistas}
             isCompleted={game.isCompleted}
+            isPlatinado={game.isPlatinado}
           />
         ))}
       </ul>

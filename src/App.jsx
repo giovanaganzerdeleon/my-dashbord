@@ -20,8 +20,8 @@ function App() {
       >
         <Menu />
         <Routes>
-          <Route path="/" element={<DashboardPage games={games} />} />
-          <Route path="/List" element={<ListPage games={games}/>} />
+          <Route path="/" element={<DashboardPage games={games}/>}/>
+          <Route path="/List" element={<ListPage games={games}/>}/>
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

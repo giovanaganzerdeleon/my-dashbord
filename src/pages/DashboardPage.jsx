@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-
+import { useGames } from '../context/GamesContext.js';
 import Painel from '../components/Painel';
 import DetailsToggle from '../components/DetailsToggle';
 import InfoRow from '../components/InfoRow';
@@ -7,7 +7,8 @@ import StatusBadge from '../components/StatusBadge';
 import SummaryCard from '../components/SummaryCard';
 import ListItem from '../components/ListItem';
 
-function DashboardPages({games}) {
+function DashboardPages() {
+  const { games } = useGames();
   //usado para calcular os cards
   const totalConquistas = games.reduce(
     (total, game) => total + game.conquistas,

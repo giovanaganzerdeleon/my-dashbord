@@ -1,6 +1,11 @@
 import StatusBadge from './StatusBadge.jsx';
 
-function ListItem({ title, conquistas, isCompleted =false }) {
+function ListItem({
+  title,
+  conquistas,
+  isCompleted = false,
+  isPlatinado = false,
+}) {
   return (
     <li
       className="flex flex-wrap items-center justify-between gap-2
@@ -8,16 +13,27 @@ function ListItem({ title, conquistas, isCompleted =false }) {
     >
       <div>
         <p className="font-bold">
-          {isCompleted && <span aria-hidden="true">🏆</span>}
+          {isPlatinado && isCompleted && <span aria-hidden="true">🏆</span>}
           {title}
         </p>
 
         <p className="text-sm text-muted">
-          {conquistas}  {isCompleted ? 'Completo' : 'conquistas até agora'}
+          {conquistas} {isPlatinado
+            ? 'platinado'
+            : isCompleted
+              ? 'completo'
+              : 'conquistas até agora'}
         </p>
       </div>
+
       <StatusBadge
-        label={isCompleted ? 'Platinado' : 'não platinado'}
+        label={
+          isPlatinado
+            ? 'platinado'
+            : isCompleted
+              ? 'Concluído'
+              : 'Jogando'
+        }
         isActive={!isCompleted}
       />
     </li>
