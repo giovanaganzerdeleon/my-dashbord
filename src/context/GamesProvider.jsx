@@ -19,11 +19,22 @@ function GamesProvider({ children }) {
   function addGame(newGame) {
     setGames([...games, newGame]);
   }
+
+  function updateGame(id, changes) {
+    setGames(
+      games.map((game) => (game.id === id ? { ...game, ...changes } : game)),
+    );
+  }
+
+  function deleteGame(id) {
+    setGames(games.filter((game) => game.id !== id));
+  }
+
   function resetGames() {
     setGames(initialGames);
   }
 
-  const value = { games, addGame,resetGames };
+  const value = { games, addGame, updateGame, deleteGame, resetGames };
 
   return <GamesContext value={value}>{children}</GamesContext>;
 }
