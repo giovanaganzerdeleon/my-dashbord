@@ -4,11 +4,25 @@ import { Link } from 'react-router-dom';
 const inputClass =
   'mt-1 w-full rounded-lg border bg-background px-3 py-2 focus:border-primary focus:outline-none';
 
-function ItemForm({ onSave }) {
-  const [title, setTitle] = useState('');
-  const [conquistas, setConquistas] = useState('');
-  const [isCompleted, setIsCompleted] = useState(false);
-  const [isPlatinado, setIsPlatinado] = useState(false);
+function ItemForm({
+  onSave,
+  initialValues,
+  submitLabel = 'Salvar',
+}) {
+  const [title, setTitle] = useState(initialValues?.title ?? '');
+
+  const [conquistas, setConquistas] = useState(
+    initialValues ? String(initialValues.conquistas) : '',
+  );
+
+  const [isCompleted, setIsCompleted] = useState(
+    initialValues?.isCompleted ?? false,
+  );
+
+  const [isPlatinado, setIsPlatinado] = useState(
+    initialValues?.isPlatinado ?? false,
+  );
+
   const [errors, setErrors] = useState({});
 
   function validate() {
@@ -30,11 +44,15 @@ function ItemForm({ onSave }) {
     }
 
     if (isPlatinado && !isCompleted) {
-      newErrors.isPlatinado = 'Um jogo platinado precisa estar concluído.';
+      newErrors.isPlatinado =
+        'Um jogo platinado precisa estar concluído.';
     }
 
     return newErrors;
   }
+
+  // Restante das funções e JSX...
+
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -121,7 +139,7 @@ function ItemForm({ onSave }) {
           type="submit"
           className="rounded-lg bg-primary px-4 py-2 font-bold text-background hover:opacity-90"
         >
-          Salvar
+          {submitLabel}
         </button>
 
         <Link to="/lista" className="text-muted hover:text-primary">
