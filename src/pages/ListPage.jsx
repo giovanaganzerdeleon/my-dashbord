@@ -11,7 +11,7 @@ const filterOptions = [
 ];
 
 function ListPage() {
-  const { games, resetGames } = useGames();
+  const { games, resetGames, deleteGame } = useGames();
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
   const searchTerm = search.trim().toLowerCase();
@@ -33,6 +33,13 @@ function ListPage() {
 
     return matchesSearch;
   });
+
+  function handleDelete(game) {
+    if (window.confirm(`Excluir "${game.title}"? Essa ação não tem volta.`)) {
+      deleteGame(game.id);
+    }
+  }
+
   function handleReset() {
     if (window.confirm('Voltar para a lista inicial do arquivo de dados?')) {
       resetGames();
@@ -72,11 +79,13 @@ function ListPage() {
       <ul>
         {visibleGames.map((game) => (
           <ListItem
+            id={game.id}
             key={game.id}
             title={game.title}
             conquistas={game.conquistas}
             isCompleted={game.isCompleted}
             isPlatinado={game.isPlatinado}
+            onDelete={() => handleDelete(game)}
           />
         ))}
       </ul>
