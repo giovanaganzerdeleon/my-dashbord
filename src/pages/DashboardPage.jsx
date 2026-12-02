@@ -16,6 +16,7 @@ function DashboardPages() {
   );
   const firstItems = games.slice(0, 3);
   const completedCount = games.filter((game) => game.isCompleted).length;
+  const platinadoCount = games.filter((game) => game.isPlatinado).length;
 
   const summaryCards = [
     { id: 'games', title: 'Jogos', value: games.length, icon: '🎮' },
@@ -23,7 +24,7 @@ function DashboardPages() {
     {
       id: 'completed',
       title: 'Platinados',
-      value: completedCount,
+      value: platinadoCount,
       icon: '🏆',
       isHighlighted: true,
     },
@@ -76,6 +77,7 @@ function DashboardPages() {
             title={game.title}
             conquistas={game.conquistas}
             isCompleted={game.isCompleted}
+            isPlatinado={game.isPlatinado}
           />
         ))}
         <Link

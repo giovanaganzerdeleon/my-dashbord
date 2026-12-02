@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Panel from '../components/Painel.jsx';
 import ListItem from '../components/ListItem.jsx';
-import { useGames } from '../context/GamesContext.js'
+import { useGames } from '../context/GamesContext.js';
 
 const filterOptions = [
   { id: 'all', label: 'Todos' },
@@ -11,7 +11,7 @@ const filterOptions = [
 ];
 
 function ListPage() {
-  const {games} = useGames();
+  const { games, resetGames } = useGames();
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
   const searchTerm = search.trim().toLowerCase();
@@ -27,12 +27,17 @@ function ListPage() {
     if (statusFilter === 'concluido') {
       return game.isCompleted && !game.isPlatinado && matchesSearch;
     }
-     if (statusFilter === 'platinado') {
+    if (statusFilter === 'platinado') {
       return game.isCompleted && game.isPlatinado && matchesSearch;
     }
 
     return matchesSearch;
   });
+  function handleReset() {
+    if (window.confirm('Voltar para a lista inicial do arquivo de dados?')) {
+      resetGames();
+    }
+  }
   return (
     <Panel id="list" title="Meus jogos" className="xl:min-h-80">
       <label htmlFor="game-search" className="text-sm text-muted">
@@ -75,6 +80,13 @@ function ListPage() {
           />
         ))}
       </ul>
+      <button
+        type="button"
+        onClick={handleReset}
+        className="mt-4 text-sm text-muted underline hover:text-primary"
+      >
+        Restaurar dados iniciais
+      </button>
     </Panel>
   );
 }

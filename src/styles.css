@@ -14,3 +14,70 @@
   --color-border: #2e3648;
   --color-danger: #ff6b81;
 }
+
+
+@import 'tailwindcss';
+
+@theme {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-border: var(--border);
+  --color-danger: #ff6b81;
+
+  --font-sans: system-ui, 'Segoe UI', sans-serif;
+  --font-heading: 'Trebuchet MS', sans-serif;
+}
+
+/* Midnight Purple */
+:root,
+[data-theme="midnight"] {
+  --background: #020a2b;
+  --surface: #1c2230;
+  --foreground: #eef1f6;
+  --muted: #9aa4b5;
+  --primary: #8888cc;
+  --border: #2e3648;
+}
+
+/* Emerald */
+[data-theme="emerald"] {
+  --background: #071b1b;
+  --surface: #19302d;
+  --foreground: #e7f5ef;
+  --muted: #94b5a8;
+  --primary: #42bda0;
+  --border: #304c45;
+}
+
+/* Neon */
+[data-theme="neon"] {
+  --background: #170b2b;
+  --surface: #2b1940;
+  --foreground: #f3eafa;
+  --muted: #b9a5ca;
+  --primary: #b66cff;
+  --border: #49335f;
+}
+
+/* Cyber Blue */
+[data-theme="cyber"] {
+  --background: #101820;
+  --surface: #263440;
+  --foreground: #edf5fc;
+  --muted: #a2b5c5;
+  --primary: #42a5f5;
+  --border: #3c5060;
+}
+
+/* Amber */
+[data-theme="amber"] {
+  --background: #21140e;
+  --surface: #35251d;
+  --foreground: #f8eee2;
+  --muted: #bca58e;
+  --primary: #d69b58;
+  --border: #554032;
+}

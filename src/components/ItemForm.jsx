@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -87,9 +86,7 @@ function ItemForm({ onSave }) {
           className={`${inputClass} ${errors.conquistas ? 'border-danger' : 'border-border'}`}
         />
         {errors.conquistas && (
-          <p className="mt-1 text-sm text-danger">
-            {errors.conquistas}
-          </p>
+          <p className="mt-1 text-sm text-danger">{errors.conquistas}</p>
         )}
       </div>
 
