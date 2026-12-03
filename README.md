@@ -56,4 +56,4 @@ O arquivo `.env` não vai para o GitHub. No Netlify, a variável fica em Site co
 
 ## Autor
 
-Seu Nome · [GitHub](https://github.com/seu-usuario) · UC15 · Senac · 2026
+Giovanna Ganzer De Leon Muniz · [GitHub](https://github.com/seu-usuario) · UC15 · Senac · 2026

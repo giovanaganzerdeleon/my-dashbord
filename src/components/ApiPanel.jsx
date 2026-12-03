@@ -83,5 +83,5 @@ function ApiPanel() {
     </Painel>
   );
 }
-
+console.log('URL da API:', API_URL);
 export default ApiPanel;
