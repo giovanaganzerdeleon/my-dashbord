@@ -1,36 +1,36 @@
-import { useEffect, useState } from 'react'
-import Painel from './Painel.jsx'
+import { useEffect, useState } from 'react';
+import Painel from './Painel.jsx';
 
-const API_URL = 'https://www.freetogame.com/api/games?sort-by=popularity'
+const API_URL = import.meta.env.VITE_API_URL;
 
 function ApiPanel() {
-  const [items, setItems] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [items, setItems] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    const controller = new AbortController()
+    const controller = new AbortController();
 
-    async function loadItems() {
+    async function loadGames() {
       try {
-        const response = await fetch(API_URL, { signal: controller.signal })
-        if (!response.ok) {
-          throw new Error(`a API respondeu com o status ${response.status}`)
+        if (!API_URL) {
+          throw new Error('VITE_API_URL não está configurada');
         }
-        const data = await response.json()
-        setItems(data.slice(0, 5))
+        const response = await fetch(API_URL, { signal: controller.signal });
+        const data = await response.json();
+        setItems(data.slice(0, 5));
       } catch (err) {
-        if (err.name === 'AbortError') return
-        setError(`Não foi possível carregar os jogos (${err.message}).`)
+        if (err.name === 'AbortError') return;
+        setError(`Não foi possível carregar os jogos (${err.message}).`);
       } finally {
-        if (!controller.signal.aborted) setIsLoading(false)
+        if (!controller.signal.aborted) setIsLoading(false);
       }
     }
 
-    loadItems()
+    loadGames();
 
-    return () => controller.abort()
-  }, [])
+    return () => controller.abort();
+  }, []);
 
   return (
     <Painel
@@ -81,7 +81,7 @@ function ApiPanel() {
       )}
       <p className="mt-4 text-xs text-muted">Dados: FreeToGame.com</p>
     </Painel>
-  )
+  );
 }
 
-export default ApiPanel
+export default ApiPanel;

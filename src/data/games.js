@@ -21,4 +21,3 @@ export const initialGames = [
   { id: 'Lis', title: 'Life Is Strange', conquistas: 60, isCompleted: true, isPlatinado:true, platform: 'PC'  },
   { id: 'er', title: 'Elden Ring', conquistas: 62, isCompleted: true, isPlatinado:true, platform: 'PC'  },
 ];
-
