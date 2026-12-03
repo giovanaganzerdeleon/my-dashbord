@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Panel from '../components/Painel.jsx';
 import ListItem from '../components/ListItem.jsx';
 import { useGames } from '../context/GamesContext.js';
+import { Link } from 'react-router-dom';
 
 const filterOptions = [
   { id: 'all', label: 'Todos' },
@@ -76,19 +77,38 @@ function ListPage() {
           </button>
         ))}
       </div>
-      <ul>
-        {visibleGames.map((game) => (
-          <ListItem
-            id={game.id}
-            key={game.id}
-            title={game.title}
-            conquistas={game.conquistas}
-            isCompleted={game.isCompleted}
-            isPlatinado={game.isPlatinado}
-            onDelete={() => handleDelete(game)}
-          />
-        ))}
-      </ul>
+      {games.length === 0 && (
+        <p className="text-muted">
+          Sua lista está vazia.{' '}
+          <Link to="/novo" className="font-bold text-primary hover:underline">
+            Cadastrar o primeiro jogo
+          </Link>
+        </p>
+      )}
+
+      {games.length > 0 && visibleGames.length === 0 && (
+        <p className="text-muted">
+          {search.trim()
+            ? `Nenhum jogo encontrado para "${search}".`
+            : 'Nenhum jogo encontrado nessa categoria.'}
+        </p>
+      )}
+
+      {visibleGames.length > 0 && (
+        <ul>
+          {visibleGames.map((game) => (
+            <ListItem
+              id={game.id}
+              key={game.id}
+              title={game.title}
+              conquistas={game.conquistas}
+              isCompleted={game.isCompleted}
+              isPlatinado={game.isPlatinado}
+              onDelete={() => handleDelete(game)}
+            />
+          ))}
+        </ul>
+      )}
       <button
         type="button"
         onClick={handleReset}

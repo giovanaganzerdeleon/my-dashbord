@@ -1,5 +1,5 @@
 import StatusBadge from './StatusBadge.jsx';
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
 
 function ListItem({
   id,
@@ -30,7 +30,7 @@ function ListItem({
         </p>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1">
         <StatusBadge
           label={
             isPlatinado ? 'Platinado' : isCompleted ? 'Concluído' : 'Jogando'
@@ -43,7 +43,7 @@ function ListItem({
             <Link
               to={`/editar/${id}`}
               aria-label={`Editar ${title}`}
-              className="text-sm font-bold text-primary hover:underline"
+              className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-bold text-primary hover:underline"
             >
               Editar
             </Link>
@@ -52,7 +52,7 @@ function ListItem({
               type="button"
               onClick={onDelete}
               aria-label={`Excluir ${title}`}
-              className="text-sm font-bold text-danger hover:underline"
+              className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-bold text-danger hover:underline"
             >
               Excluir
             </button>
