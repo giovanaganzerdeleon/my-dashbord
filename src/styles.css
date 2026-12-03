@@ -5,7 +5,7 @@
   --color-surface: #1c2230;
   --color-foreground: #eef1f6;
   --color-muted: #9aa4b5;
-  --color-primary: #8888cc;
+  --color-primary: #9580ff;
   --color-border: #2e3648;
   --text-status:#d3d3de;
 
@@ -80,4 +80,12 @@
   --muted: #bca58e;
   --primary: #d69b58;
   --border: #554032;
+}
+
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }
