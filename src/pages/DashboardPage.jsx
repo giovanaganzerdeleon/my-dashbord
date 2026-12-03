@@ -7,6 +7,7 @@ import StatusBadge from '../components/StatusBadge';
 import SummaryCard from '../components/SummaryCard';
 import ListItem from '../components/ListItem';
 import ApiPanel from '../components/ApiPanel.jsx';
+import HoursChart from '../components/HoursChart.jsx'
 
 function DashboardPages() {
   const { games } = useGames();
@@ -89,7 +90,7 @@ function DashboardPages() {
         </Link>
       </Painel>
       <Painel id="chart" title="Gráfico" className="xl:min-h-80">
-        <p className="text-muted">Em construção.</p>
+         <HoursChart items={games} />
       </Painel>
       <ApiPanel />
     </>
