@@ -6,6 +6,7 @@ import InfoRow from '../components/InfoRow';
 import StatusBadge from '../components/StatusBadge';
 import SummaryCard from '../components/SummaryCard';
 import ListItem from '../components/ListItem';
+import ApiPanel from '../components/ApiPanel.jsx';
 
 function DashboardPages() {
   const { games } = useGames();
@@ -90,6 +91,7 @@ function DashboardPages() {
       <Painel id="chart" title="Gráfico" className="xl:min-h-80">
         <p className="text-muted">Em construção.</p>
       </Painel>
+      <ApiPanel />
     </>
   );
 }
