@@ -4,11 +4,22 @@ import { Link } from 'react-router-dom';
 const inputClass =
   'mt-1 w-full rounded-lg border bg-background px-3 py-2 focus:border-primary focus:outline-none';
 
-function ItemForm({ onSave }) {
-  const [title, setTitle] = useState('');
-  const [conquistas, setConquistas] = useState('');
-  const [isCompleted, setIsCompleted] = useState(false);
-  const [isPlatinado, setIsPlatinado] = useState(false);
+function ItemForm({ onSave, initialValues, submitLabel = 'Salvar' }) {
+  const [title, setTitle] = useState(initialValues?.title ?? '');
+
+  const [conquistas, setConquistas] = useState(
+    initialValues ? String(initialValues.conquistas) : '',
+  );
+
+  const [isCompleted, setIsCompleted] = useState(
+    initialValues?.isCompleted ?? false,
+  );
+
+  const [isPlatinado, setIsPlatinado] = useState(
+    initialValues?.isPlatinado ?? false,
+  );
+  const [platform, setPlatform] = useState(initialValues?.platform ?? '');
+
   const [errors, setErrors] = useState({});
 
   function validate() {
@@ -33,8 +44,16 @@ function ItemForm({ onSave }) {
       newErrors.isPlatinado = 'Um jogo platinado precisa estar concluído.';
     }
 
+    if (platform.trim() === '') {
+      newErrors.platform = 'informe a plataforma que foi jogado';
+    } else if (platform.trim().length < 2) {
+      newErrors.title = 'A plataforma precisa de pelo menos 2 letras.';
+    }
+
     return newErrors;
   }
+
+  // Restante das funções e JSX...
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -49,6 +68,7 @@ function ItemForm({ onSave }) {
       conquistas: Number(conquistas),
       isCompleted,
       isPlatinado,
+      platform: platform.trim(),
     });
   }
 
@@ -115,13 +135,32 @@ function ItemForm({ onSave }) {
         />
         <label htmlFor="game-platinado">Já platinei este jogo</label>
       </div>
+      <div>
+        <label htmlFor="game-platform" className="font-bold">
+          Plataforma
+        </label>
+        <input
+          id="game-platform"
+          type="text"
+          value={platform}
+          onChange={(event) => setPlatform(event.target.value)}
+          aria-invalid={Boolean(errors.platform)}
+          aria-describedby={errors.platform ? 'game-platform-error' : undefined}
+          className={`${inputClass} ${errors.platform ? 'border-danger' : 'border-border'}`}
+        />
+        {errors.platform && (
+          <p id="game-platform-error" className="mt-1 text-sm text-danger">
+            {errors.platform}
+          </p>
+        )}
+      </div>
 
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
           className="rounded-lg bg-primary px-4 py-2 font-bold text-background hover:opacity-90"
         >
-          Salvar
+          {submitLabel}
         </button>
 
         <Link to="/lista" className="text-muted hover:text-primary">

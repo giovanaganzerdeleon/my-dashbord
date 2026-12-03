@@ -6,6 +6,7 @@ import ListPage from './pages/ListPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import NewItemPage from './pages/NewItemPage.jsx';
+import EditItemPage from './pages/EditItemPage.jsx'
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/List" element={<ListPage />} />
           <Route path="/novo" element={<NewItemPage />} />
+          <Route path="/editar/:id" element={<EditItemPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

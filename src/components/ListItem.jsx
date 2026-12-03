@@ -1,10 +1,13 @@
 import StatusBadge from './StatusBadge.jsx';
+import { Link } from 'react-router-dom'
 
 function ListItem({
+  id,
   title,
   conquistas,
   isCompleted = false,
   isPlatinado = false,
+  onDelete,
 }) {
   return (
     <li
@@ -18,7 +21,8 @@ function ListItem({
         </p>
 
         <p className="text-sm text-muted">
-          {conquistas} {isPlatinado
+          {conquistas}{' '}
+          {isPlatinado
             ? 'platinado'
             : isCompleted
               ? 'completo'
@@ -26,16 +30,35 @@ function ListItem({
         </p>
       </div>
 
-      <StatusBadge
-        label={
-          isPlatinado
-            ? 'platinado'
-            : isCompleted
-              ? 'Concluído'
-              : 'Jogando'
-        }
-        isActive={!isCompleted}
-      />
+      <div className="flex items-center gap-3">
+        <StatusBadge
+          label={
+            isPlatinado ? 'Platinado' : isCompleted ? 'Concluído' : 'Jogando'
+          }
+          isActive={!isCompleted}
+        />
+
+        {onDelete && (
+          <>
+            <Link
+              to={`/editar/${id}`}
+              aria-label={`Editar ${title}`}
+              className="text-sm font-bold text-primary hover:underline"
+            >
+              Editar
+            </Link>
+
+            <button
+              type="button"
+              onClick={onDelete}
+              aria-label={`Excluir ${title}`}
+              className="text-sm font-bold text-danger hover:underline"
+            >
+              Excluir
+            </button>
+          </>
+        )}
+      </div>
     </li>
   );
 }
